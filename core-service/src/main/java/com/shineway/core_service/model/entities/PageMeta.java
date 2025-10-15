@@ -9,13 +9,13 @@ import lombok.*;
 
 @Getter
 @Setter
-@Builder
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class PageMeta {
-    private Integer page; // 0-based
+    private Integer page;
     private Integer size;
-    private Long totalElements; // pagesize
+    private Long totalElements;
     private Integer totalPages;
     private Boolean hasNext;
     private Boolean hasPrevious;
