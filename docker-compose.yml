@@ -43,6 +43,28 @@ services:
     networks:
       - app-network
 
+  # --- API Gateway (Nginx) ---
+  api-gateway:
+    image: nginx:1.24.0-alpine
+    container_name: api-gateway
+    ports:
+      - "8080:80"
+    restart: always
+    volumes:
+      - ./api-gateway/nginx.conf:/etc/nginx/nginx.conf:ro
+    networks:
+      - app-network
+    depends_on:
+      - iamservice
+      - inventoryservice
+      - menuservice
+      - orderservice
+      - paymentservice
+      - reportservice
+      - chatservice
+      - notificationservice
+      - consulservice
+
   # --- Core Service ---
   coreservice:
     build:
@@ -57,9 +79,138 @@ services:
     networks:
       - app-network
 
+  # --- IAM Service ---
+  iamservice:
+    build:
+      context: ./iam-service
+      dockerfile: Dockerfile
+    container_name: iamservice
+    ports:
+      - "2009:2000"
+    restart: on-failure
+    networks:
+      - app-network
+    depends_on:
+      - kafka-1
+      - redis
 
+  # --- Inventory Service ---
+  inventoryservice:
+    build:
+      context: ./inventory-service
+      dockerfile: Dockerfile
+    container_name: inventoryservice
+    ports:
+      - "2001:2001"
+    restart: on-failure
+    networks:
+      - app-network
+    depends_on:
+      - kafka-1
+      - redis
+
+  # --- Menu Service ---
+  menuservice:
+    build:
+      context: ./menu-service
+      dockerfile: Dockerfile
+    container_name: menuservice
+    ports:
+      - "2002:2002"
+    restart: on-failure
+    networks:
+      - app-network
+    depends_on:
+      - kafka-1
+      - redis
+
+  # --- Order Service ---
+  orderservice:
+    build:
+      context: ./order-service
+      dockerfile: Dockerfile
+    container_name: orderservice
+    ports:
+      - "2003:2003"
+    restart: on-failure
+    networks:
+      - app-network
+    depends_on:
+      - kafka-1
+      - redis
+
+  # --- Payment Service ---
+  paymentservice:
+    build:
+      context: ./payment-service
+      dockerfile: Dockerfile
+    container_name: paymentservice
+    ports:
+      - "2004:2004"
+    restart: on-failure
+    networks:
+      - app-network
+    depends_on:
+      - kafka-1
+      - redis
+
+  # --- Report Service ---
+  reportservice:
+    build:
+      context: ./report-service
+      dockerfile: Dockerfile
+    container_name: reportservice
+    ports:
+      - "2005:2005"
+    restart: on-failure
+    networks:
+      - app-network
+    depends_on:
+      - kafka-1
+      - redis
+
+  # --- Chat Service ---
+  chatservice:
+    build:
+      context: ./chat-service
+      dockerfile: Dockerfile
+    container_name: chatservice
+    ports:
+      - "2006:2006"
+    restart: on-failure
+    networks:
+      - app-network
+    depends_on:
+      - kafka-1
+      - redis
+
+  # --- Notification Service ---
+  notificationservice:
+    build:
+      context: ./notification-service
+      dockerfile: Dockerfile
+    container_name: notificationservice
+    ports:
+      - "2007:2007"
+    restart: on-failure
+    networks:
+      - app-network
+    depends_on:
+      - kafka-1
+      - redis
+
+  # --- Consul Service ---
+  consulservice:
+    build:
+      context: ./consul-service
+      dockerfile: Dockerfile
+    container_name: consulservice
+    ports:
+      - "2008:2008"
+    restart: on-failure
+    networks:
+      - app-network
 
 networks:
   app-network:
     driver: bridge
-
